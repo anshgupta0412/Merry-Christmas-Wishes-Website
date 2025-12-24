@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(to bottom, #021024, #04395e);
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+    padding-top:70px;
+}
+
+/* NAV BAR */
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:22px;
+    font-weight:600;
+    text-shadow:0 0 10px gold;
+    z-index:10;
+}
+
+/* SNOW */
+.snow{
+    position:absolute;
+    top:-10px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: fall linear infinite;
+}
+@keyframes fall{
+    to{ transform: translateY(110vh); }
+}
+
+/* MAIN CONTAINER */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+    z-index:2;
+}
+
+/* LEFT TEXT */
+.message{
+    color:white;
+    max-width:360px;
+}
+.message h1{
+    font-size:40px;
+    margin-bottom:20px;
+    text-shadow:0 0 18px gold;
+}
+.wish-box{
+    background:rgba(255,255,255,0.08);
+    padding:16px 18px;
+    border-left:4px solid gold;
+    border-radius:8px;
+    font-size:17px;
+    line-height:1.5;
+}
+
+/* TREE */
+.tree{
+    max-width:420px;
+}
+.tree img{
+    width:100%;
+    border-radius:12px;
+    filter: drop-shadow(0 0 28px gold);
+}
+
+/* GIFT AREA */
+.gift-area{
+    position:absolute;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    z-index:3;
+}
+.gift-note{
+    color:#fff;
+    font-size:16px;
+    text-shadow:0 0 10px gold;
+}
+
+/* GIFT BUTTONS */
+.gifts{
+    display:flex;
+    gap:22px;
+}
+.gift-btn{
+    font-size:46px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    transition: transform .2s;
+}
+.gift-btn:hover{
+    transform: scale(1.25);
+}
+
+/* BLAST */
+.blast{
+    position:absolute;
+    font-size:32px;
+    animation: blast .8s ease-out forwards;
+}
+@keyframes blast{
+    from{ transform:scale(0); opacity:1; }
+    to{ transform:scale(2.5); opacity:0; }
+}
+
+/* POPUP */
+.popup{
+    position:absolute;
+    top:18%;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:14px 24px;
+    border-radius:14px;
+    font-size:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+    z-index:5;
+}
+
+/* GIFT IMAGE */
+.gift-image{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    animation: showGift .6s ease forwards;
+    z-index:4;
+    transition: transform .3s ease, opacity .3s ease;
+}
+.gift-image img{
+    width:220px;
+    filter: drop-shadow(0 0 25px gold);
+}
+@keyframes showGift{
+    to{ transform:translate(-50%,-50%) scale(1); }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+        text-align:center;
+    }
+    .message{
+        margin-bottom:35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV BAR -->
+<div class="navbar">
+    🎄 Merry Christmas everyone 🎁✨💖
+</div>
+
+<div class="container">
+
+    <!-- LEFT MESSAGE -->
+    <div class="message">
+        <h1>🎄 Merry Christmas</h1>
+        <div class="wish-box">
+            Wishing you peace, happiness, and cherished moments this holiday season
+            and a wonderful New Year!
+        </div>
+    </div>
+
+    <!-- TREE -->
+    <div class="tree">
+        <img src="https://res.cloudinary.com/aenetworks/image/upload/c_fill,w_3840,h_2443,g_auto/dpr_auto/f_auto/q_auto:eco/v1/christmas-trees?_a=BAVAZGID0">
+    </div>
+
+</div>
+
+<!-- GIFT SECTION -->
+<div class="gift-area">
+    <div class="gift-note">
+        Wishing you peace, happiness & cute surprises 🎁✨
+    </div>
+
+    <div class="gifts">
+        <button class="gift-btn">🎁</button>
+        <button class="gift-btn">🎁</button>
+        <button class="gift-btn">🎁</button>
+    </div>
+</div>
+
+<script>
+/* SNOW */
+for(let i=0;i<60;i++){
+    let snow=document.createElement("div");
+    snow.className="snow";
+    let size=Math.random()*6+4;
+    snow.style.width=size+"px";
+    snow.style.height=size+"px";
+    snow.style.left=Math.random()*100+"vw";
+    snow.style.animationDuration=(Math.random()*8+6)+"s";
+    document.body.appendChild(snow);
+}
+
+/* GIFT DATA */
+const giftData = [
+    { text:"🎉 You got a Teddy Bear 🧸", img:"https://cdn-icons-png.flaticon.com/512/616/616408.png" },
+    { text:"🍫 You received Chocolates!", img:"https://cdn-icons-png.flaticon.com/512/1047/1047711.png" }
+];
+
+/* GIFT LOGIC */
+document.querySelectorAll(".gift-btn").forEach(btn=>{
+    btn.addEventListener("click",(e)=>{
+        btn.remove();
+
+        // Blast
+        let blast=document.createElement("div");
+        blast.className="blast";
+        blast.innerText="✨🎉✨";
+        blast.style.left=e.clientX+"px";
+        blast.style.top=e.clientY+"px";
+        document.body.appendChild(blast);
+        setTimeout(()=>blast.remove(),800);
+
+        // Random gift
+        let gift=giftData[Math.floor(Math.random()*giftData.length)];
+
+        // Popup
+        let popup=document.createElement("div");
+        popup.className="popup";
+        popup.innerText=gift.text;
+        document.body.appendChild(popup);
+        setTimeout(()=>popup.remove(),2000);
+
+        // Gift image (auto disappear)
+        let imgBox=document.createElement("div");
+        imgBox.className="gift-image";
+        imgBox.innerHTML=`<img src="${gift.img}">`;
+        document.body.appendChild(imgBox);
+
+        // remove after 3 seconds
+        setTimeout(()=>{
+            imgBox.style.transform="translate(-50%,-50%) scale(0)";
+            setTimeout(()=>imgBox.remove(),300);
+        },3000);
+    });
+});
+</script>
+
+</body>
+</html>
